@@ -1,0 +1,1 @@
+{"logi": [{"n": "Cargo insurance", "k": "ins", "t": "select", "o": "Yes, No", "req": "No", "tbl": "Yes"}], "hunt": [{"n": "Shift", "k": "shift", "t": "select", "o": "Day, Night, Two shifts", "req": "No", "tbl": "Yes"}]}
