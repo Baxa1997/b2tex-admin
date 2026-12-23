@@ -40,6 +40,14 @@ MAIL_FROM=                # B2Tex <no-reply@your-domain>
 - `SESSION_SECRET` signs the session cookie. Changing it signs everyone out.
 - `FILES_SECRET` encrypts uploaded files. Keep a copy somewhere safe and use the same value on every server: without it the files already uploaded cannot be read. See "Uploaded files" below.
 
+### Deploying
+
+The live portal is https://b2tex-portal.ucode.co (ucode hosting) and the website is https://b2tex.ucode.co.
+
+- The server reads `UCODE_*`, `SESSION_SECRET`, `FILES_SECRET` and `PORTAL_URL` when it starts, not when it is built. After changing one of them in the hosting's vault, restart or redeploy the app: until then it keeps the old values.
+- `NEXT_PUBLIC_LANDING_URL` is read when the app is built. A production build without it links to https://b2tex.ucode.co.
+- After a deployment open `/api/health`. It answers `"ok": true` when the server has what it needs, and otherwise names the setting that is missing or too short (never its value). Sign-in answering "temporarily unavailable" for a right password, and "wrong email or password" for a wrong one, means `SESSION_SECRET` did not reach the server.
+
 ## Structure
 
 ```
@@ -49,6 +57,7 @@ src/
     login/                   sign-in page
     welcome/                 set a first password through an invite link
     api/auth/                login, logout, me, forgot (ask for a new password), password (change one's own)
+    api/health/              whether the server got its settings (no values shown); open it after a deployment
     api/invite/              who an invite link is for; set the password
     api/passport/            the signed-in manufacturer's passport: fields, lists, applications
     api/factories/           factories as other companies see them: the catalog and map list, a buyer's view of one, unlocking, the buyer's certificate base

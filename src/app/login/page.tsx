@@ -9,7 +9,8 @@ import { isRole } from "@/data/types";
 import { useLang } from "@/i18n/lang";
 import { LangMenu } from "@/ui/LangMenu";
 
-const LANDING_URL = process.env.NEXT_PUBLIC_LANDING_URL || "http://localhost:3000";
+// A build without the setting links to the live website, so a deployment cannot point visitors at localhost.
+const LANDING_URL = process.env.NEXT_PUBLIC_LANDING_URL || (process.env.NODE_ENV === "production" ? "https://b2tex.ucode.co" : "http://localhost:3000");
 
 /** Error codes of /api/auth/login -> what the visitor reads. */
 const MESSAGES: Record<string, string> = {
